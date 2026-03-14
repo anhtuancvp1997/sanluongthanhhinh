@@ -1,0 +1,60 @@
+{
+  "Name": "VW_MAY_TOPNGBYTIME6",
+  "Columns": [
+    {
+      "$type": "Forguncy.SaveLoad.BindingColumnSaveData, ServerDesignerCommon",
+      "DatabaseColumnType": "VARCHAR2",
+      "MaxLength": -1,
+      "Name": "ERRORCODE",
+      "ColumnType": "System.String, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
+    },
+    {
+      "$type": "Forguncy.SaveLoad.BindingColumnSaveData, ServerDesignerCommon",
+      "DatabaseColumnType": "NUMBER",
+      "MaxLength": -1,
+      "Name": "RK6",
+      "ColumnType": "System.Decimal, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
+    },
+    {
+      "$type": "Forguncy.SaveLoad.BindingColumnSaveData, ServerDesignerCommon",
+      "Required": true,
+      "DatabaseColumnType": "NUMBER",
+      "MaxLength": -1,
+      "Name": "DEPARTMENTID",
+      "ColumnType": "System.Decimal, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
+    },
+    {
+      "$type": "Forguncy.SaveLoad.BindingColumnSaveData, ServerDesignerCommon",
+      "DatabaseColumnType": "NUMBER",
+      "MaxLength": -1,
+      "Name": "TIME6",
+      "ColumnType": "System.Decimal, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
+    }
+  ],
+  "ExternalDatabaseInfo": {
+    "DataBaseType": "6db454c0-531c-4395-9122-921a18942902",
+    "ConnectionId": "Oracle1",
+    "SourceTableName": "VW_MAY_TOPNGBYTIME6",
+    "SourceTableSchema": "",
+    "CreateViewSql": "SELECT b6.errorcode, b6.rk6, b6.departmentid, b6.time6\n          FROM (SELECT a6.errorcode, a6.departmentid,\n                       a6.time6,\n                       row_number() over(PARTITION BY a6.departmentid ORDER BY a6.time6 DESC) rk6\n                  FROM (SELECT z.departmentid,\n                       z.datetime,\n                       z.errorcode,\n                       sum(z.time1) as time1,\n                       sum(z.time2) as time2,\n                       sum(z.time3) as time3,\n                       sum(z.time4) as time4,\n                       sum(z.time5) as time5,\n                       sum(z.time6) as time6\n                  FROM may_errordetail z\n                 group by z.departmentid, z.datetime, z.errorcode) a6\n                 where a6.datetime > sysdate - 1\n                   and a6.time6 is not null) b6\n         where b6.rk6 < 6\n\n ",
+    "UserSetQueryColumns": [
+      "TIME6"
+    ],
+    "ViewInfo": {
+      "ViewName": "VW_MAY_TOPNGBYTIME6",
+      "IsUpdatable": true,
+      "QueryColumns": [
+        "TIME6"
+      ]
+    }
+  },
+  "Relations": [
+    {
+      "PrimaryTable": "MAY_ERRORCONFIG",
+      "PrimaryColumn": "ERRORCODE",
+      "ForeignTable": "VW_MAY_TOPNGBYTIME6",
+      "ForeignColumn": "ERRORCODE"
+    }
+  ],
+  "Indexes": []
+}

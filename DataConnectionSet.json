@@ -1,0 +1,7 @@
+[
+  {
+    "ConnectionString": "DATA SOURCE=orcl36;USER ID=aps01;PERSIST SECURITY INFO=True;PASSWORD=aps01",
+    "DataBaseType": "cbdb540e-ded5-415e-b8cd-5b1dba43a89e",
+    "ID": "Oracle1"
+  }
+]
